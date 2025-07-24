@@ -1,0 +1,6 @@
+[motion_trail_project] が入っているフォルダに移動。
+
+Windowsで仮想環境を有効化。[.\venv_windows\Scripts\activate]
+
+プロジェクトフォルダの中に作った仮想環境（venv）を、今使っているターミナル（シェル）で使えるようにする。
+

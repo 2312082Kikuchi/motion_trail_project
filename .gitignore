@@ -1,0 +1,34 @@
+# Pythonの仮想環境フォルダ
+venv/
+venv-windows/
+
+# Pythonのキャッシュファイル
+__pycache__/
+*.pyc
+
+# OSやエディタが自動生成するファイル
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 一時ファイルやログファイル
+*.log
+*.tmp
+*.bak
+*.txt # python実行コマンド.txt のようなメモファイルも無視する場合
+
+# 手動で作成したバックアップファイル
+* - コピー.py
+* - コピー.txt
+
+# AIモデルファイル (サイズが大きく、再ダウンロード可能な場合)
+# もし、yolov8n.pt をGitで管理したい場合は、この行を削除してください。
+# ただし、リポジトリサイズが大きくなることに注意してください。
+yolov8n.pt
+
+# その他の自動生成ファイルや一時ファイル
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

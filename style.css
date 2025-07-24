@@ -1,0 +1,28 @@
+body {
+    margin: 0;
+    overflow: hidden; /* スクロールバーを非表示 */
+    display: flex; /* キャンバスを横に並べるためにflexboxを使用 */
+    justify-content: center; /* 中央寄せ */
+    align-items: center; /* 垂直方向中央寄せ */
+    background-color: #111; /* 全体の背景色を暗くする */
+}
+
+canvas {
+    display: block; /* 余計な余白を削除 */
+    /* 2つのキャンバスが画面の半分ずつを占めるように設定 */
+    width: 50vw; /* ビューポート幅の50% */
+    height: 100vh; /* ビューポート高さの100% */
+    box-sizing: border-box; /* paddingやborderをwidth/heightに含める */
+    border: 1px solid #333; /* キャンバスの境界線（任意） */
+}
+
+/* 軌跡キャンバスの背景色を紺色に設定 */
+#trailCanvas {
+    background-color: #000033; /* 暗めの紺色 */
+    /* 【要調整】より明るい紺色にするなら #000080 (Navy) なども試してみてください */
+}
+
+/* カメラキャンバスは映像をそのまま表示 */
+#cameraCanvas {
+    background-color: #000; /* カメラキャンバスも初期は黒 */
+}
