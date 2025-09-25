@@ -249,4 +249,37 @@ latestPersonData.forEach(person => {
 requestAnimationFrame(animate);
 }
 
-animate();
+animate();function drawTrail(trail, color) {
+    if (trail.length < 2) return;
+
+    trailCtx.lineWidth = BASE_TRAIL_WIDTH;
+    trailCtx.lineCap = 'round';
+    trailCtx.lineJoin = 'round';
+    trailCtx.shadowColor = color;
+    
+    trailCtx.beginPath();
+    
+    // 最初の点に移動
+    trailCtx.moveTo(trail[0].x, trail[0].y);
+
+    for (let i = 1; i < trail.length; i++) {
+        const p = trail[i];
+        const alpha = 1 - (Date.now() - p.timestamp) / TRAIL_LIFESPAN;
+        if (alpha <= 0) continue;
+
+        const width = BASE_TRAIL_WIDTH + p.velocity * VELOCITY_FACTOR;
+        trailCtx.lineWidth = width * alpha;
+        trailCtx.strokeStyle = `rgba(${color.slice(4, -1)}, ${alpha})`;
+        
+        // シンプルな直線を描く
+        trailCtx.lineTo(p.x, p.y);
+
+        // このロジックではパーティクルは描画しない
+    }
+    
+    // パスを閉じて描画
+    trailCtx.stroke();
+
+    // パーティクルの描画ロジックを drawTrail から削除
+    // animate関数内でまとめて管理する方が良い
+}
